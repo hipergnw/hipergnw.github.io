@@ -478,6 +478,8 @@
     .consult-close:hover { background: var(--c-green-5); }
     .consult-title { font-family: 'Noto Serif KR', serif; font-size: var(--fs-xl); color: var(--c-text-1); margin-bottom: var(--sp-2); }
     .consult-desc { font-size: var(--fs-sm); color: var(--c-text-3); line-height: var(--lh-base); margin-bottom: var(--sp-6); }
+    .consult-urgent { font-size: var(--fs-sm); color: var(--c-text-1); background: #f5f5f7; border-radius: 12px; padding: 0.75rem 1rem; margin: -0.75rem 0 1.5rem; line-height: 1.5; }
+    .consult-urgent a { color: var(--g, #1f5139); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .consult-field { margin-bottom: var(--sp-4); }
     .consult-field label { display: block; font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--c-text-1); margin-bottom: 6px; }
     .consult-field label .req { color: var(--c-red); margin-left: 2px; }
@@ -3360,6 +3362,7 @@
     <button type="button" class="consult-close" id="consultClose" aria-label="닫기">✕</button>
     <h2 class="consult-title" id="consultTitle">하이퍼글라스 상담 신청</h2>
     <p class="consult-desc">안녕하세요, 하이퍼지엔더블유 박원근 대표입니다.<br>신청 내역 확인 후 빠르게 연락드리겠습니다.</p>
+    <p class="consult-urgent">급하실 경우 <a href="tel:010-9736-7035">010-9736-7035</a> (박원근 대표)에게 바로 연락주세요.</p>
     <form id="consultForm" novalidate>
       <div class="consult-field">
         <label for="cf-company">상호명<span class="req">*</span></label>
