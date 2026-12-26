@@ -194,7 +194,7 @@
         "name": "주요 시공 사례가 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "마포 노인복지관, 원불교 안동교당, 김포 가금리 전원별장 등 다수의 공공·민간 건축물에 하이퍼글라스가 시공되었습니다."
+          "text": "JW 메리어트 서울 객실 20곳, 마포 노인복지관, 원불교 안동교당, 김포 가금리 전원별장 등 다수의 공공·민간 건축물에 하이퍼글라스가 시공되었습니다."
         }
       }
     ]
@@ -1320,6 +1320,74 @@
       font-weight: var(--fw-semi);
     }
 
+    .hero-badge-jw {
+      background: rgba(201,168,76,0.16); border: 1.5px solid rgba(201,168,76,0.7);
+      color: #f1d98a; text-decoration: none; font-weight: var(--fw-bold);
+    }
+    .hero-badge-jw { font-size: var(--fs-base); padding: 0.5rem 1.2rem; letter-spacing: 0.01em; margin-bottom: var(--sp-4); }
+    .hero-badge-jw::before { display: none; }
+    .hero-badge-jw b { color: #ffe9a8; }
+    .hero-badge-jw:hover { background: rgba(201,168,76,0.28); }
+    /* ═══════════════════════════════════════════
+       JW MARRIOTT — 호텔 객실 시공 사례
+    ═══════════════════════════════════════════ */
+    .jw-section { background: var(--c-bg-alt); padding: var(--sp-16) 0; }
+    .jw-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); gap: var(--sp-10) var(--sp-12); align-items: center; }
+    .jw-label {
+      display: inline-flex; align-items: center; gap: var(--sp-2);
+      background: var(--c-green-5); border: 1.5px solid var(--c-green-4);
+      color: var(--c-green-2); padding: 0.4rem 1rem; border-radius: var(--r-pill);
+      font-size: var(--fs-xs); font-weight: var(--fw-bold); margin-bottom: var(--sp-5);
+    }
+    .jw-hero { grid-column: 1 / -1; text-align: center; }
+    .jw-title { margin: 0; }
+    .jw-wordmark {
+      display: block;
+      font-family: 'Noto Serif KR', serif; font-weight: 900;
+      font-size: clamp(2rem, 9.5vw, 6.2rem); letter-spacing: 0.04em; white-space: nowrap; line-height: 1.05;
+      background: linear-gradient(180deg, #d9b65a 0%, #a8862f 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(168,134,47,0.25));
+    }
+    .jw-title-ko {
+      display: block; margin-top: var(--sp-3);
+      font-family: 'Noto Serif KR', serif; font-weight: var(--fw-bold);
+      font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--c-text-1); line-height: var(--lh-snug);
+    }
+    .jw-title-ko em { font-style: normal; color: var(--c-green-2); }
+    .jw-body { font-size: var(--fs-base); color: var(--c-text-2); line-height: var(--lh-loose); margin-bottom: var(--sp-6); }
+    .jw-body strong { color: var(--c-green-2); font-weight: var(--fw-bold); }
+    .jw-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .jw-tag {
+      font-size: var(--fs-xs); font-weight: var(--fw-semi); color: var(--c-text-2);
+      background: var(--c-bg); border: 1px solid var(--c-border-2);
+      padding: 0.3rem 0.8rem; border-radius: var(--r-pill);
+    }
+    .jw-steps {
+      background: linear-gradient(135deg, var(--c-bg-deep) 0%, var(--c-green-1) 100%);
+      border-radius: var(--r-md); padding: var(--sp-8);
+      box-shadow: 0 16px 48px rgba(17,39,24,0.25), 0 0 0 1px rgba(201,168,76,0.35);
+      display: flex; flex-direction: column; gap: var(--sp-5);
+    }
+    .jw-step { display: flex; align-items: center; gap: var(--sp-5); }
+    .jw-step-num {
+      flex-shrink: 0; min-width: 96px; text-align: center;
+      font-family: 'Noto Serif KR', serif; font-size: var(--fs-2xl); font-weight: var(--fw-bold);
+      color: #e8c977; line-height: 1;
+    }
+    .jw-step-num small { font-size: var(--fs-sm); margin-left: 2px; }
+    .jw-step-text { color: rgba(255,255,255,0.85); font-size: var(--fs-sm); line-height: var(--lh-base); }
+    .jw-step-text b { display: block; color: #fff; font-size: var(--fs-base); margin-bottom: 2px; }
+    .jw-arrow { text-align: center; color: rgba(201,168,76,0.7); font-size: var(--fs-md); line-height: 1; }
+    @media (max-width: 900px) {
+      .jw-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
+    }
+    @media (max-width: 600px) {
+      .jw-section { padding: var(--sp-12) 0; }
+      .jw-steps { padding: var(--sp-6); }
+      .jw-step-num { min-width: 72px; font-size: var(--fs-xl); }
+    }
+
     /* ═══════════════════════════════════════════
        BENEFITS (3 cards)
     ═══════════════════════════════════════════ */
@@ -1947,6 +2015,7 @@
       <span class="badge-star">★</span>
       대한건축사협회 추천 자재 <span class="badge-sub">(창호 부분 유일)</span>
     </div>
+    <a href="#jw-marriott" class="hero-badge hero-badge-jw">🏨 <b>JW 메리어트 서울</b> 객실 시공</a>
     <div class="hero-badge hero-badge-secondary">국토부 · LH · 중진공 · 서울연구원이 인정한 기술력</div>
     <h1>제로에너지건축물용<br><em>1등급 창호</em><br>하이퍼글라스</h1>
     <div class="hero-stats">
@@ -2007,6 +2076,51 @@
             <span class="kira-meta-label">유효기간</span>
             <span class="kira-meta-val">2026.05.07 ~ 2029.05.06</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── JW 메리어트 서울 객실 시공 ── -->
+<section id="jw-marriott" class="jw-section">
+  <div class="container">
+    <div class="jw-grid">
+      <div class="jw-hero">
+        <p class="jw-label">🏨 5성급 호텔 시공 사례</p>
+        <h2 class="jw-title">
+          <span class="jw-wordmark">JW MARRIOTT</span>
+          <span class="jw-title-ko"><em>JW 메리어트 서울</em> 객실 시공</span>
+        </h2>
+      </div>
+      <div class="jw-text">
+        <p class="jw-body">
+          객실 1곳에 먼저 시공해 <strong>소음 차단 효과와 단열 효과</strong>를 확인한 뒤, <strong>20개 객실로 확대</strong>했습니다.
+          기존 창틀과 유리를 최대한 재사용하고, 사다리차 대여 없이 안에서 덧붙이는 그린 리모델링 시공이라,
+          <strong>영업 중인 객실에서도</strong> 공사 부담을 줄였습니다.
+        </p>
+        <div class="jw-tags">
+          <span class="jw-tag">소음 차단</span>
+          <span class="jw-tag">단열</span>
+          <span class="jw-tag">기존 창틀·유리 재사용</span>
+          <span class="jw-tag">사다리차 불필요</span>
+          <span class="jw-tag">영업 중 시공</span>
+        </div>
+      </div>
+      <div class="jw-steps" aria-label="시공 과정">
+        <div class="jw-step">
+          <span class="jw-step-num">1<small>실</small></span>
+          <span class="jw-step-text"><b>시범 시공</b>객실 1곳에 먼저 시공해 소음 차단·단열 효과 확인</span>
+        </div>
+        <div class="jw-arrow">▼</div>
+        <div class="jw-step">
+          <span class="jw-step-num">20<small>실</small></span>
+          <span class="jw-step-text"><b>확대 시공</b>효과 확인 후 20개 객실로 확대</span>
+        </div>
+        <div class="jw-arrow">▼</div>
+        <div class="jw-step">
+          <span class="jw-step-num">0<small>대</small></span>
+          <span class="jw-step-text"><b>사다리차 없이</b>실내에서 덧붙이는 그린 리모델링으로 영업 중 공사 부담 최소화</span>
         </div>
       </div>
     </div>
