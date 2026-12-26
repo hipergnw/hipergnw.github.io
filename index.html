@@ -194,7 +194,7 @@
         "name": "주요 시공 사례가 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "JW 메리어트 서울 객실 20곳, 마포 노인복지관, 원불교 안동교당, 김포 가금리 전원별장 등 다수의 공공·민간 건축물에 하이퍼글라스가 시공되었습니다."
+          "text": "JW 메리어트 서울 객실 20곳, 마포 노인복지회관, 김포 학교, 원불교 안동교당 등 다수의 공공·민간 건축물에 하이퍼글라스가 시공되었습니다."
         }
       }
     ]
@@ -1745,6 +1745,16 @@
       color: #fff; padding: var(--sp-4);
       font-size: var(--fs-xs); font-weight: var(--fw-semi);
     }
+    .ref-names { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-3); padding: 0; margin: 0; }
+    .ref-names li {
+      font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--c-text-1);
+      background: var(--c-bg-alt); border: 1px solid var(--c-border);
+      border-radius: var(--r-pill); padding: 0.7rem 1.4rem;
+    }
+    .ref-names li a { color: inherit; text-decoration: none; }
+    .ref-names li:first-child { background: var(--c-green-1); border-color: var(--c-gold); color: #e8c977; }
+    .ref-names li.ref-more { background: transparent; border-color: transparent; color: var(--c-text-3); font-weight: var(--fw-med); padding-left: var(--sp-1); }
+    @media (max-width: 600px) { .ref-names li { font-size: var(--fs-base); padding: 0.55rem 1.1rem; } }
     .ref-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
     .ref-card { border-radius: var(--r-md); overflow: hidden; background: var(--c-bg-alt); border: 1px solid var(--c-border); display: block; text-decoration: none; color: inherit; cursor: zoom-in; transition: box-shadow 0.2s ease, transform 0.2s ease; }
     .ref-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.15); transform: translateY(-2px); }
@@ -2038,7 +2048,7 @@
     <li><a href="#spec">성능 비교</a></li>
     <li><a href="#cert">성능 인증</a></li>
     <li><a href="#gov">정부 R&D</a></li>
-    <li><a href="#case">시공 사례</a></li>
+    <li><a href="#case">전후 비교</a></li>
     <li><a href="#team">전문가 팀</a></li>
     <li><a href="https://tally.so/r/MelK7E" data-consult class="nav-cta" target="_blank" rel="noopener">상담 받기</a></li>
   </ul>
@@ -2827,12 +2837,12 @@
 <section id="case">
   <div class="container">
     <div class="section-head">
-      <p class="label">Construction Cases</p>
-      <h2 class="section-title">시공 사례</h2>
+      <p class="label">Before &amp; After</p>
+      <h2 class="section-title">전후 비교</h2>
       <p class="section-desc">실제 현장에 적용된 하이퍼글라스 시공 전·후를 확인하세요.</p>
     </div>
 
-    <h3 class="case-sub-title">시공 전·후 비교 — 마포 노인복지관</h3>
+    <h3 class="case-sub-title">마포 노인복지회관</h3>
     <div class="ba-grid">
       <div class="ba-item">
         <img src="images/web/before-interior-1.jpg" alt="시공 전 내관" loading="lazy"/>
@@ -2861,12 +2871,13 @@
     </div>
 
     <h3 class="case-sub-title" style="margin-top:var(--sp-12);">주요 레퍼런스</h3>
-    <div class="ref-grid">
-      <a href="images/레퍼런스.png" target="_blank" rel="noopener" class="ref-card" aria-label="시공 레퍼런스 원본 보기">
-        <img src="images/web/reference.jpg" alt="시공 레퍼런스" loading="lazy"/>
-        <div class="ref-info"><h5>김포 가금리 전원별장 외 다수</h5></div>
-      </a>
-    </div>
+    <ul class="ref-names">
+      <li><a href="#jw-marriott">JW 메리어트</a></li>
+      <li>마포 노인복지회관</li>
+      <li>김포 학교</li>
+      <li>원불교 안동교당</li>
+      <li class="ref-more">외 다수</li>
+    </ul>
   </div>
 </section>
 
