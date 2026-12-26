@@ -338,7 +338,7 @@
     ═══════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: 'Noto Sans KR', sans-serif; background: var(--c-bg); color: var(--c-text-2); overflow-x: hidden; -webkit-font-smoothing: antialiased; padding-bottom: 160px; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--c-bg); color: var(--c-text-2); overflow-x: hidden; -webkit-font-smoothing: antialiased; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
     img { max-width: 100%; display: block; }
     a { text-decoration: none; }
 
@@ -410,7 +410,7 @@
     /* 화면 하단 고정 CTA 버튼 */
     .floating-cta {
       position: fixed;
-      bottom: 28px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 500;
@@ -424,7 +424,9 @@
       animation: glow-pulse 2.2s ease-in-out infinite;
       overflow: hidden;
       white-space: nowrap;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
     }
+    .floating-cta.is-hidden { opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(16px); }
     .floating-cta a {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 0.85rem 1.8rem;
@@ -447,28 +449,69 @@
     /* 인라인 버튼은 일반 스타일 유지 */
     .btn-pulse { border-radius: var(--r-pill) !important; }
 
-    /* 카카오 공유 버튼 */
-    .floating-kakao {
-      position: fixed;
-      bottom: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 499;
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #FEE500;
-      color: #3A1D1D;
-      border: none; cursor: pointer;
-      border-radius: var(--r-pill);
-      padding: 0.65rem 1.4rem;
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-bold);
-      font-family: var(--font-body);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-      transition: background 0.2s, transform 0.1s;
-      white-space: nowrap;
+
+    /* ═══════════════════════════════════════════
+       CONSULT MODAL — 상담 신청 폼
+    ═══════════════════════════════════════════ */
+    .consult-modal {
+      position: fixed; inset: 0; z-index: 1100;
+      display: none; align-items: center; justify-content: center;
+      padding: var(--sp-4);
+      background: rgba(10,24,15,0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
-    .floating-kakao:hover { background: #f0d800; transform: translateX(-50%) translateY(-2px); }
-    .floating-kakao svg path { fill: #3A1D1D; }
+    .consult-modal.open { display: flex; animation: lightbox-fade 0.2s ease; }
+    .consult-box {
+      position: relative; width: 100%; max-width: 520px;
+      max-height: calc(100svh - 2rem); overflow-y: auto;
+      background: #fff; border-radius: 18px;
+      padding: var(--sp-8);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+    }
+    .consult-close {
+      position: absolute; top: 12px; right: 12px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: none; background: var(--c-bg-alt); color: var(--c-text-2);
+      font-size: 1.1rem; cursor: pointer;
+    }
+    .consult-close:hover { background: var(--c-green-5); }
+    .consult-title { font-family: 'Noto Serif KR', serif; font-size: var(--fs-xl); color: var(--c-text-1); margin-bottom: var(--sp-2); }
+    .consult-desc { font-size: var(--fs-sm); color: var(--c-text-3); line-height: var(--lh-base); margin-bottom: var(--sp-6); }
+    .consult-field { margin-bottom: var(--sp-4); }
+    .consult-field label { display: block; font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--c-text-1); margin-bottom: 6px; }
+    .consult-field label .req { color: var(--c-red); margin-left: 2px; }
+    .consult-field input, .consult-field textarea {
+      width: 100%; font: inherit; font-size: 16px; /* iOS 확대 방지 */
+      color: var(--c-text-1); background: #fff;
+      border: 1.5px solid var(--c-border-2); border-radius: 10px;
+      padding: 0.75rem 0.9rem; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .consult-field textarea { min-height: 110px; resize: vertical; }
+    .consult-field input:focus, .consult-field textarea:focus {
+      outline: none; border-color: var(--c-green-3); box-shadow: 0 0 0 3px rgba(82,183,136,0.2);
+    }
+    .consult-agree { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-xs); color: var(--c-text-3); line-height: 1.6; margin: var(--sp-2) 0 var(--sp-5); }
+    .consult-agree input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--c-green-2); flex-shrink: 0; }
+    .consult-agree strong { color: var(--c-text-2); }
+    .consult-submit {
+      width: 100%; min-height: 52px; border: none; cursor: pointer;
+      border-radius: var(--r-pill); background: var(--c-green-2); color: #fff;
+      font: inherit; font-size: var(--fs-base); font-weight: var(--fw-bold);
+      transition: background 0.15s;
+    }
+    .consult-submit:hover { background: var(--c-green-1); }
+    .consult-submit:disabled { opacity: 0.6; cursor: wait; }
+    .consult-msg { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--c-red); text-align: center; min-height: 1.2em; }
+    .consult-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 600px) {
+      .consult-modal { align-items: flex-end; padding: 0; }
+      .consult-box { border-radius: 18px 18px 0 0; max-height: 92svh; padding: var(--sp-6) var(--sp-5) calc(var(--sp-6) + env(safe-area-inset-bottom)); }
+    }
+
+    /* 동작 줄이기 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
 
     /* ═══════════════════════════════════════════
        BADGE / PILL
@@ -553,6 +596,7 @@
     ═══════════════════════════════════════════ */
     .hero {
       min-height: 100vh;
+      min-height: 100svh;
       background: var(--c-bg-dark);
       display: flex;
       align-items: center;
@@ -1807,7 +1851,6 @@
       nav { padding: 0 var(--sp-4); }
       .floating-cta .fcta-sub { display: none; }
       .floating-cta .fcta-div { display: none; }
-      body { padding-bottom: 160px; }
 
       /* 원리 설명 — 모바일에서 KPI 2열로, 마지막 항목 가로 전체 */
       .principle-block { padding: var(--sp-6) var(--sp-4); }
@@ -1997,7 +2040,7 @@
     <li><a href="#gov">정부 R&D</a></li>
     <li><a href="#case">시공 사례</a></li>
     <li><a href="#team">전문가 팀</a></li>
-    <li><a href="https://tally.so/r/MelK7E" class="nav-cta" target="_blank" rel="noopener">상담 받기</a></li>
+    <li><a href="https://tally.so/r/MelK7E" data-consult class="nav-cta" target="_blank" rel="noopener">상담 받기</a></li>
   </ul>
   <div class="nav-hamburger" id="hamburger" aria-label="메뉴">
     <span></span><span></span><span></span>
@@ -2008,7 +2051,7 @@
 <section class="hero">
   <!-- 배경 이미지 (반투명 오버레이) -->
   <div class="hero-bg-img">
-    <img src="images/공사 후 외관.png" alt="" aria-hidden="true" />
+    <img src="images/web/after-exterior.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
   </div>
   <div class="hero-content">
     <div class="hero-badge hero-badge-primary">
@@ -2033,7 +2076,7 @@
       </div>
     </div>
     <div class="hero-btns">
-      <a href="https://tally.so/r/MelK7E" class="btn btn-primary btn-pulse" target="_blank" rel="noopener">상담 받기 →</a>
+      <a href="https://tally.so/r/MelK7E" data-consult class="btn btn-primary btn-pulse" target="_blank" rel="noopener">상담 받기 →</a>
       <a href="docs/회사 소개서_하이퍼지엔더블유.pdf" class="btn btn-ghost" target="_blank" rel="noopener">📄 회사소개서 다운로드</a>
     </div>
   </div>
@@ -2044,7 +2087,7 @@
   <div class="container">
     <div class="kira-grid">
       <a href="images/대한건축사협회_건축자재추천서.png" target="_blank" rel="noopener" class="kira-img-wrap" aria-label="대한건축사협회 건축자재추천서 원본 보기">
-        <img src="images/대한건축사협회_건축자재추천서.png" alt="대한건축사협회 건축자재추천서 — 초경량 고단열 하이퍼글라스 (창호 부분 유일 추천)" loading="lazy"/>
+        <img src="images/web/kira-recommendation.jpg" alt="대한건축사협회 건축자재추천서 — 초경량 고단열 하이퍼글라스 (창호 부분 유일 추천)" loading="lazy"/>
         <div class="kira-img-overlay">
           <span class="kira-zoom-icon">🔍</span>
           <span>크게 보기</span>
@@ -2715,21 +2758,21 @@
     </div>
     <div class="cert-grid">
       <a class="cert-card" href="images/이중 하이퍼글라스 열관류율.png" target="_blank" rel="noopener">
-        <img src="images/이중 하이퍼글라스 열관류율.png" alt="열관류율 시험성적서" loading="lazy"/>
+        <img src="images/web/cert-thermal.jpg" alt="열관류율 시험성적서" loading="lazy"/>
         <div class="cert-info">
           <h4>열관류율 시험성적서</h4>
           <p>KTR 한국화학융합시험연구원 | 0.875 W/㎡·K</p>
         </div>
       </a>
       <a class="cert-card" href="images/필름 성적서_1.png" target="_blank" rel="noopener">
-        <img src="images/필름 성적서_1.png" alt="필름 광학특성 시험성적서" loading="lazy"/>
+        <img src="images/web/cert-film.jpg" alt="필름 광학특성 시험성적서" loading="lazy"/>
         <div class="cert-info">
           <h4>필름 광학특성 시험성적서</h4>
           <p>LX Glas 기술연구소 | 자외선 차단율 0.01%</p>
         </div>
       </a>
       <a class="cert-card" href="images/내구성 테스트.png" target="_blank" rel="noopener">
-        <img src="images/내구성 테스트.png" alt="봉착 내구성 시험성적서" loading="lazy"/>
+        <img src="images/web/cert-durability.jpg" alt="봉착 내구성 시험성적서" loading="lazy"/>
         <div class="cert-info">
           <h4>봉착 내구성 시험성적서</h4>
           <p>KTR 한국화학융합시험연구원 | 이상없음</p>
@@ -2749,28 +2792,28 @@
     </div>
     <div class="gov-grid gov-grid-4">
       <a class="gov-card" href="images/국토부선정.png" target="_blank" rel="noopener">
-        <img src="images/국토부선정.png" alt="국토교통과학기술진흥원 선정 공문" loading="lazy"/>
+        <img src="images/web/gov-molit.jpg" alt="국토교통과학기술진흥원 선정 공문" loading="lazy"/>
         <div class="gov-info">
           <p class="org">국토교통과학기술진흥원 (KAIA)</p>
           <h4>'24년 국토교통 기술사업화를 위한 이어달리기사업 선정</h4>
         </div>
       </a>
       <a class="gov-card" href="images/중진공선정.png" target="_blank" rel="noopener">
-        <img src="images/중진공선정.png" alt="중진공 선정 공문" loading="lazy"/>
+        <img src="images/web/gov-kosmes.jpg" alt="중진공 선정 공문" loading="lazy"/>
         <div class="gov-info">
           <p class="org">중소벤처기업진흥공단 (중진공)</p>
           <h4>2025년 하반기 중소기업기술혁신개발사업(구매연계·상생협력) 선정</h4>
         </div>
       </a>
       <a class="gov-card" href="images/LH선정.png" target="_blank" rel="noopener">
-        <img src="images/LH선정.png" alt="LH 선정 공문" loading="lazy"/>
+        <img src="images/web/gov-lh.jpg" alt="LH 선정 공문" loading="lazy"/>
         <div class="gov-info">
           <p class="org">한국토지주택공사 (LH)</p>
           <h4>2025년 중소기업 기술혁신개발 사업 심의위원회 선정</h4>
         </div>
       </a>
       <a class="gov-card" href="images/서울연구원선정.png" target="_blank" rel="noopener">
-        <img src="images/서울연구원선정.png" alt="서울연구원 선정 공문" loading="lazy"/>
+        <img src="images/web/gov-si.jpg" alt="서울연구원 선정 공문" loading="lazy"/>
         <div class="gov-info">
           <p class="org">서울연구원</p>
           <h4>'24년 기후변화 대응 혁신기술 실증지원사업 자유과제형 선정 (우선협상순위 1위)</h4>
@@ -2792,27 +2835,27 @@
     <h3 class="case-sub-title">시공 전·후 비교 — 마포 노인복지관</h3>
     <div class="ba-grid">
       <div class="ba-item">
-        <img src="images/공사전 내관 1.png" alt="시공 전 내관" loading="lazy"/>
+        <img src="images/web/before-interior-1.jpg" alt="시공 전 내관" loading="lazy"/>
         <span class="ba-badge before">시공 전 — 내관</span>
       </div>
       <div class="ba-item">
-        <img src="images/공사 후 내관1.png" alt="시공 후 내관" loading="lazy"/>
+        <img src="images/web/after-interior-1.jpg" alt="시공 후 내관" loading="lazy"/>
         <span class="ba-badge after">시공 후 — 내관</span>
       </div>
       <div class="ba-item">
-        <img src="images/공사전 내관2.png" alt="시공 전 내관 2" loading="lazy"/>
+        <img src="images/web/before-interior-2.jpg" alt="시공 전 내관 2" loading="lazy"/>
         <span class="ba-badge before">시공 전 — 내관 2</span>
       </div>
       <div class="ba-item">
-        <img src="images/공사후 내관2.png" alt="시공 후 내관 2" loading="lazy"/>
+        <img src="images/web/after-interior-2.jpg" alt="시공 후 내관 2" loading="lazy"/>
         <span class="ba-badge after">시공 후 — 내관 2</span>
       </div>
       <div class="ba-item">
-        <img src="images/공사전 외관.png" alt="시공 전 외관" loading="lazy"/>
+        <img src="images/web/before-exterior.jpg" alt="시공 전 외관" loading="lazy"/>
         <span class="ba-badge before">시공 전 — 외관</span>
       </div>
       <div class="ba-item">
-        <img src="images/공사 후 외관.png" alt="시공 후 외관" loading="lazy"/>
+        <img src="images/web/after-exterior.jpg" alt="시공 후 외관" loading="lazy"/>
         <span class="ba-badge after">시공 후 — 외관</span>
       </div>
     </div>
@@ -2820,7 +2863,7 @@
     <h3 class="case-sub-title" style="margin-top:var(--sp-12);">주요 레퍼런스</h3>
     <div class="ref-grid">
       <a href="images/레퍼런스.png" target="_blank" rel="noopener" class="ref-card" aria-label="시공 레퍼런스 원본 보기">
-        <img src="images/레퍼런스.png" alt="시공 레퍼런스" loading="lazy"/>
+        <img src="images/web/reference.jpg" alt="시공 레퍼런스" loading="lazy"/>
         <div class="ref-info"><h5>김포 가금리 전원별장 외 다수</h5></div>
       </a>
     </div>
@@ -2898,7 +2941,7 @@
     <h2>지금 바로 하이퍼글라스를<br>도입해 보세요</h2>
     <p>냉난방비 절감 · 결로 방지 · 자외선 차단<br>— 하나로 해결합니다.<br>전문가가 현장을 분석하고<br>최적의 솔루션을 제안드립니다.</p>
     <div style="display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);">
-      <a href="https://tally.so/r/MelK7E" class="btn btn-primary btn-pulse" target="_blank" rel="noopener" style="font-size:1.05rem;padding:0.9rem 2.5rem;">상담 받기 →</a>
+      <a href="https://tally.so/r/MelK7E" data-consult class="btn btn-primary btn-pulse" target="_blank" rel="noopener" style="font-size:1.05rem;padding:0.9rem 2.5rem;">상담 받기 →</a>
       <a href="docs/회사 소개서_하이퍼지엔더블유.pdf" target="_blank" rel="noopener"
          style="display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,0.55);font-size:var(--fs-sm);font-weight:500;text-decoration:none;padding:0.5rem 1.2rem;border:1px solid rgba(255,255,255,0.2);border-radius:100px;transition:all 0.2s;"
          onmouseover="this.style.color='rgba(255,255,255,0.9)';this.style.borderColor='rgba(255,255,255,0.45)'"
@@ -2922,19 +2965,51 @@
 </footer>
 
 <!-- ── FLOATING CTA (항상 하단 고정) ── -->
-<div class="floating-cta" id="floatingCta">
-  <a href="https://tally.so/r/MelK7E" target="_blank" rel="noopener">
+<div class="floating-cta is-hidden" id="floatingCta">
+  <a href="https://tally.so/r/MelK7E" data-consult target="_blank" rel="noopener">
     🌿 상담 받기 →
   </a>
 </div>
 
-<!-- 카카오 공유 버튼 -->
-<button class="floating-kakao" id="kakaoShareBtn" onclick="shareKakao()">
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M9 1.5C4.86 1.5 1.5 4.14 1.5 7.38c0 2.1 1.38 3.93 3.45 5.01l-.87 3.21c-.06.24.21.42.42.27L8.1 13.2c.3.03.6.06.9.06 4.14 0 7.5-2.64 7.5-5.88S13.14 1.5 9 1.5z" fill="#3A1D1D"/>
-  </svg>
-  카카오 공유
-</button>
+
+<!-- ── 상담 신청 폼 (모달) ── -->
+<div class="consult-modal" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="consultTitle" aria-hidden="true">
+  <div class="consult-box">
+    <button type="button" class="consult-close" id="consultClose" aria-label="닫기">✕</button>
+    <h2 class="consult-title" id="consultTitle">하이퍼글라스 상담 신청</h2>
+    <p class="consult-desc">안녕하세요, 하이퍼지엔더블유 박원근 대표입니다.<br>신청 내역 확인 후 빠르게 연락드리겠습니다.</p>
+    <form id="consultForm" novalidate>
+      <div class="consult-field">
+        <label for="cf-company">상호명<span class="req">*</span></label>
+        <input id="cf-company" name="상호명" type="text" placeholder="예) (주)하이퍼지엔더블유" required autocomplete="organization" />
+      </div>
+      <div class="consult-field">
+        <label for="cf-name">담당자 성함 / 직책<span class="req">*</span></label>
+        <input id="cf-name" name="담당자 성함/직책" type="text" placeholder="예) 박원근 / 대표" required autocomplete="name" />
+      </div>
+      <div class="consult-field">
+        <label for="cf-phone">휴대폰 번호<span class="req">*</span></label>
+        <input id="cf-phone" name="휴대폰 번호" type="tel" inputmode="tel" placeholder="010-0000-0000" required autocomplete="tel" />
+      </div>
+      <div class="consult-field">
+        <label for="cf-email">이메일<span class="req">*</span></label>
+        <input id="cf-email" name="email" type="email" inputmode="email" placeholder="name@company.com" required autocomplete="email" />
+      </div>
+      <div class="consult-field">
+        <label for="cf-needs">문의 내용<span class="req">*</span></label>
+        <textarea id="cf-needs" name="문의 내용" placeholder="예) 소음 차단을 위해 도로 앞 건물 창호 교체" required></textarea>
+      </div>
+      <div class="consult-hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" /></div>
+      <label class="consult-agree">
+        <input type="checkbox" id="cf-agree" required />
+        <span><strong>(필수) 개인정보 수집·이용 동의</strong><br>
+        수집 항목: 상호명, 성함/직책, 휴대폰 번호, 이메일, 문의 내용 · 목적: 상담 및 견적 안내 · 보유 기간: 상담 종료 후 1년</span>
+      </label>
+      <button type="submit" class="consult-submit" id="consultSubmit">상담 신청하기</button>
+      <p class="consult-msg" id="consultMsg" role="alert"></p>
+    </form>
+  </div>
+</div>
 
 <!-- ── 라이트박스 (운영 혜택 그림 확대 보기) ── -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
@@ -2944,7 +3019,6 @@
   </div>
 </div>
 
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.6.0/kakao.min.js"></script>
 <script>
   // Mobile hamburger
   const hamburger = document.getElementById('hamburger');
@@ -3013,34 +3087,70 @@
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
   });
 
-  // 카카오 초기화
-  if (typeof Kakao !== 'undefined' && !Kakao.isInitialized()) {
-    Kakao.init('fbf3c9855a4ba7b51110fa73abe3f9a0');
-  }
+  // ── 상담 신청 폼 ──
+  (function () {
+    const ENDPOINT = 'https://formsubmit.co/ajax/ceo@hipergnw.com';
+    const CC = 'wkpark3017@gmail.com,youjinpark.official@gmail.com';
+    const modal = document.getElementById('consultModal');
+    const form = document.getElementById('consultForm');
+    const btn = document.getElementById('consultSubmit');
+    const msg = document.getElementById('consultMsg');
+    let lastFocus = null;
 
-  function shareKakao() {
-    Kakao.Share.sendDefault({
-      objectType: 'feed',
-      content: {
-        title: '하이퍼글라스 — ZEB 1등급 창호',
-        description: '실내 시공으로 공사기간 30% 단축, 시공비 20% 절감. 국토부·LH·중진공·서울연구원이 인정한 기술력.',
-        imageUrl: 'https://hipergnw.github.io/og-image.png',
-        link: {
-          mobileWebUrl: 'https://hipergnw.github.io/',
-          webUrl: 'https://hipergnw.github.io/',
-        },
-      },
-      buttons: [
-        {
-          title: '자세히 보기',
-          link: {
-            mobileWebUrl: 'https://hipergnw.github.io/',
-            webUrl: 'https://hipergnw.github.io/',
-          },
-        },
-      ],
+    function openConsult() {
+      lastFocus = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('cf-company').focus(), 50);
+    }
+    function closeConsult() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('[data-consult]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); openConsult(); }));
+    document.getElementById('consultClose').addEventListener('click', closeConsult);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeConsult(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeConsult(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      const firstInvalid = [...form.querySelectorAll('[required]')].find(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+      if (firstInvalid) {
+        msg.textContent = firstInvalid.type === 'checkbox' ? '개인정보 수집·이용에 동의해 주세요.' : '필수 항목을 모두 입력해 주세요.';
+        firstInvalid.focus(); return;
+      }
+      const email = document.getElementById('cf-email');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { msg.textContent = '이메일 주소를 확인해 주세요.'; email.focus(); return; }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      data._subject = '[하이퍼글라스 상담 신청] ' + data['상호명'] + ' / ' + data['담당자 성함/직책'];
+      data._cc = CC;
+      data._template = 'table';
+      data['신청 페이지'] = location.href;
+      btn.disabled = true; btn.textContent = '보내는 중…';
+      try {
+        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+        location.href = 'complete/';
+      } catch (err) {
+        msg.innerHTML = '전송에 실패했습니다. 잠시 후 다시 시도하시거나 <a href="tel:010-9736-7035">010-9736-7035</a>로 연락 주세요.';
+        btn.disabled = false; btn.textContent = '상담 신청하기';
+      }
     });
-  }
+  })();
+
+  // ── 하단 고정 버튼: 첫 화면을 지나면 표시 ──
+  (function () {
+    const cta = document.getElementById('floatingCta');
+    const hero = document.querySelector('.hero');
+    if (!cta || !hero || !('IntersectionObserver' in window)) { cta && cta.classList.remove('is-hidden'); return; }
+    new IntersectionObserver(([entry]) => cta.classList.toggle('is-hidden', entry.isIntersecting), { threshold: 0.15 }).observe(hero);
+  })();
 </script>
 </body>
 </html>
