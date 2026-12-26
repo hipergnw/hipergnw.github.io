@@ -2103,7 +2103,7 @@
     /* ── 내비게이션: 반투명 블러 바 ── */
     nav {
       height: var(--nav-h) !important;
-      background: rgba(17, 33, 23, 0.72) !important;
+      background: rgba(18, 48, 31, 0.82) !important;
       backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid rgba(255,255,255,0.08) !important;
       box-shadow: none !important;
@@ -2111,7 +2111,7 @@
     .nav-logo { font-family: var(--font-apple) !important; font-size: 1.0625rem !important; font-weight: 700 !important; letter-spacing: -0.02em; color: #fff !important; }
     .nav-links a { font-size: 0.8125rem !important; font-weight: 500; color: rgba(255,255,255,0.8) !important; letter-spacing: -0.005em; }
     .nav-links a:hover { color: #fff !important; }
-    .nav-links a.nav-cta { color: #0f2318 !important; background: var(--c-green-3) !important; padding: 0.35rem 0.9rem !important; border-radius: 980px !important; font-weight: 600 !important; }
+    .nav-links a.nav-cta { color: var(--g-dark) !important; background: var(--c-green-3) !important; padding: 0.35rem 0.9rem !important; border-radius: 980px !important; font-weight: 600 !important; }
 
     /* ── 버튼: 애플식 pill ── */
     .btn { border-radius: 980px; font-size: var(--fs-base); font-weight: 600; padding: 0.8rem 1.6rem; letter-spacing: -0.01em; transition: background 0.2s, color 0.2s, border-color 0.2s; }
@@ -2149,7 +2149,7 @@
     .hero-btns { margin-top: 2.5rem; }
 
     /* ── KIRA (대한건축사협회) ── */
-    .kira-section { padding: 7rem 0; background: #0f2318; }
+    .kira-section { padding: 7rem 0; background: var(--g-dark); }
     .kira-section::before, .kira-section::after { opacity: 0.35; }
     .kira-title { font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
     .kira-title em { text-shadow: none; }
@@ -2166,7 +2166,7 @@
     .jw-title-ko { font-weight: 700; letter-spacing: -0.035em; }
     .jw-body { font-size: var(--fs-md); line-height: 1.65; }
     .jw-tag { background: #f5f5f7; border-color: transparent; font-size: var(--fs-sm); }
-    .jw-steps { border-radius: 22px; box-shadow: none; background: #0f2318; }
+    .jw-steps { border-radius: 22px; box-shadow: none; background: var(--g-dark); }
     .jw-step-num { font-weight: 700; letter-spacing: -0.03em; }
 
     /* ── 카드 공통: 18~22px 라운드, 얇은 테두리, 그림자 최소 ── */
@@ -2216,12 +2216,12 @@
     .badge { font-weight: 600; letter-spacing: -0.01em; }
 
     /* 정부 R&D: 다크 섹션은 유지하되 단색으로 */
-    #gov { background: #0f2318 !important; }
+    #gov { background: var(--g-dark) !important; }
     .gov-card { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.1) !important; }
 
     /* 팀 */
     .team-card-v2 { border: 1px solid var(--c-border) !important; overflow: hidden; }
-    .team-card-head-v2 { background: #0f2318 !important; }
+    .team-card-head-v2 { background: var(--g-dark) !important; }
     .team-name-v2 { font-weight: 700; letter-spacing: -0.03em; }
     .team-career li { font-size: var(--fs-sm); }
 
@@ -2232,15 +2232,15 @@
     .ba-badge.after  { color: #1e7a4d !important; }
 
     /* CTA / 푸터 */
-    .cta-section { background: #0f2318 !important; padding: 7.5rem 0 !important; }
+    .cta-section { background: var(--g-dark) !important; padding: 7.5rem 0 !important; }
     .cta-section h2 { font-size: clamp(2rem, 4.4vw, 3.2rem) !important; font-weight: 700 !important; letter-spacing: -0.035em; line-height: 1.15 !important; }
     .cta-section p { font-size: var(--fs-md) !important; line-height: 1.6 !important; }
-    footer { background: #0b1a11 !important; }
+    footer { background: #0b1d14 !important; }
 
     /* 하단 고정 버튼: 반투명 pill, 글로우 없음 */
     .floating-cta {
       animation: none !important;
-      background: rgba(17,33,23,0.78) !important;
+      background: var(--g) !important;
       backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
       border: 1px solid rgba(255,255,255,0.14) !important;
       box-shadow: 0 8px 28px rgba(0,0,0,0.25) !important;
@@ -2250,17 +2250,17 @@
 
     /* ── 'AI 느낌' 장식 제거: 단색·정돈된 톤 ── */
     .hero::before, .hero::after { display: none !important; }
-    .hero { background: #0f2318 !important; }
+    .hero { background: var(--g-dark) !important; }
     .hero-bg-img::after { background: linear-gradient(180deg, rgba(15,35,24,0.78) 0%, rgba(15,35,24,0.9) 100%) !important; }
     .hero-badge, .hero-badge-primary, .hero-badge-jw {
       background: transparent !important; border: 1px solid rgba(255,255,255,0.28) !important;
       color: #fff !important; font-weight: 600 !important;
     }
-    .hero-badge-primary .badge-star { color: #d9b65a !important; filter: none !important; }
+    .hero-badge-primary .badge-star { color: #ffffff !important; filter: none !important; }
     .hero-badge-primary .badge-sub { color: rgba(255,255,255,0.7) !important; }
     .hero-badge-jw b { color: #fff !important; }
     .hero-badge-jw:hover { background: rgba(255,255,255,0.08) !important; }
-    .hero h1 em { color: #7fd1a8 !important; }
+    .hero h1 em { color: var(--g-light) !important; }
 
     /* 영문 대문자 라벨·워터마크 숫자 숨김 */
     .label, .patent-label, .principle-label, .benefit-tag, .install-kpi-ghost, .benefit-num { display: none !important; }
@@ -2268,17 +2268,17 @@
 
     /* KIRA: 금색 라인·글로우 제거 */
     .kira-section::before, .kira-section::after { display: none !important; }
-    .kira-label { background: transparent !important; border: 1px solid rgba(217,182,90,0.6) !important; color: #e3c878 !important; }
+    .kira-label { background: transparent !important; border: 1px solid rgba(255,255,255,0.35) !important; color: #ffffff !important; }
     .kira-label-star { filter: none !important; }
-    .kira-title em { color: #e3c878 !important; text-shadow: none !important; }
+    .kira-title em { color: #ffffff !important; text-shadow: none !important; }
     .kira-img-wrap { box-shadow: 0 10px 30px rgba(0,0,0,0.35) !important; }
     .kira-img-wrap:hover { box-shadow: 0 14px 36px rgba(0,0,0,0.4) !important; }
 
     /* JW 워드마크: 그라데이션 글자 → 단색 */
-    .jw-wordmark { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #a8862f !important; filter: none !important; }
+    .jw-wordmark { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #111111 !important; filter: none !important; }
 
     /* 그라데이션 카드 → 단색 */
-    .install-kpi.k-green { background: #0f2318 !important; }
+    .install-kpi.k-green { background: var(--g-dark) !important; }
     .install-kpi.k-teal  { background: #f5f5f7 !important; }
     .install-kpi.k-teal .install-kpi-num { color: var(--c-green-2) !important; }
     .install-kpi.k-teal .install-kpi-title { color: var(--c-text-1) !important; }
@@ -2289,7 +2289,7 @@
     .prob-box, .sol-box { border-left: none !important; }
     .prob-box { background: #fbf3f2 !important; }
     .sol-box  { background: #f0f6f2 !important; }
-    .cost-result { background: #0f2318 !important; }
+    .cost-result { background: var(--g-dark) !important; }
     .team-badge { background: #f5f5f7 !important; border-color: transparent !important; color: var(--c-text-1) !important; }
 
 
@@ -2301,6 +2301,94 @@
     /* 한국어 가독성: 단어 단위 줄바꿈 */
     body { word-break: keep-all; overflow-wrap: break-word; }
     .spec-hint { display: none; }
+
+
+    /* ── 파스텔(분홍·연두) 배경 제거: 흰 바탕 + 회색 / 진초록 포인트 ── */
+    :root { --c-green-5: #f5f5f7; --c-red-bg: #ffffff; --c-red: #b3261e; }
+    /* 기존 vs 하이퍼글라스 카드 */
+    .bad-card, .good-card { border: 1px solid #e5e5ea !important; background: #fff !important; }
+    .good-card { border-color: var(--g-dark) !important; }
+    .install-compare-header.bad  { background: #f5f5f7 !important; }
+    .install-compare-header.good { background: var(--g-dark) !important; }
+    .install-compare-header.bad  .compare-icon, .install-compare-header.bad .compare-tag { color: #86868b !important; }
+    .install-compare-header.good .compare-icon, .install-compare-header.good .compare-tag { color: var(--g-light) !important; }
+    .install-compare-header.good .compare-title { color: #fff !important; }
+    .bad-card .ci-icon  { background: #f2f2f4 !important; color: #86868b !important; }
+    .good-card .ci-icon { background: var(--c-green-2) !important; color: #fff !important; }
+    .bad-result, .good-result { background: #f5f5f7 !important; }
+    .bad-result  { color: #6e6e73 !important; }
+    .good-result { color: var(--c-green-2) !important; font-weight: 600 !important; }
+    .bad-isb, .good-isb { background: #f5f5f7 !important; border: 1px solid #e5e5ea !important; }
+    .compare-arrow, .step-arrow { color: #86868b !important; }
+    /* 설치 방법 단계 */
+    .step-col-head.bad  { background: #f5f5f7 !important; color: #6e6e73 !important; }
+    .step-col-head.good { background: var(--g-dark) !important; color: #fff !important; }
+    .step-item.bad, .step-item.good { background: #fff !important; border: 1px solid #e5e5ea !important; }
+    .step-num.bad  { background: #f2f2f4 !important; color: #86868b !important; }
+    .step-num.good { background: var(--c-green-2) !important; color: #fff !important; }
+    /* 비용 막대 */
+    .cost-bar-fill.bad { background: #aeaeb2 !important; }
+    /* Problem / Solution */
+    .prob-box, .sol-box { background: #f5f5f7 !important; border: none !important; border-radius: 14px !important; }
+    .prob-box .box-label { color: #6e6e73 !important; }
+    .sol-box .box-label  { color: var(--c-green-2) !important; }
+    /* 표·배지·안내 박스 */
+    .badge-ok, .badge-no, .badge-gold { background: transparent !important; border: 1px solid #d2d2d7 !important; }
+    .badge-ok { color: var(--c-green-2) !important; }
+    .badge-no { color: var(--c-red) !important; }
+    .td-hi, tr:nth-child(even) td.td-hi { background: #f5f5f7 !important; }
+    .th-hi { background: var(--c-green-2) !important; color: #fff !important; }
+    .note-box.warn, .note-box.good { background: #fff !important; border: 1px solid #e5e5ea !important; }
+    .note-box.warn h4 { color: var(--c-red) !important; }
+    .note-box.good h4 { color: var(--c-green-2) !important; }
+    .ba-badge.before, .ba-badge.after { background: rgba(255,255,255,0.92) !important; }
+    .ba-badge.before { color: #6e6e73 !important; }
+    .ba-badge.after  { color: var(--c-green-2) !important; }
+
+
+    /* ══ 색 체계: 검정 · 흰색 · 짙은 녹색 ══ */
+    :root {
+      --g-dark: #12301f;   /* 어두운 섹션 배경 */
+      --g:      #1f5139;   /* 강조(버튼·포인트) */
+      --g-light:#9cc9b0;   /* 어두운 배경 위 강조 글자 */
+      --c-green-1: #12301f; --c-green-2: #1f5139; --c-green-3: #1f5139; --c-green-4: #d2d2d7;
+      --c-bg-dark: #12301f; --c-bg-deep: #12301f;
+      --c-gold: #ffffff; --c-red: #1d1d1f; --c-text-1: #111111; --c-text-2: #1d1d1f;
+    }
+    /* 어두운 배경 위 글자 강조는 연녹/흰색 */
+    .hero h1 em, .hero-stat .val em, .install-kpi.k-green .install-kpi-num, .cost-result em,
+    .team-role-v2, .gov-info .org, .bg-dark .label, .kira-meta-label, .jw-step-num, .jw-arrow,
+    .benefit-visual .chart-labels .name, .cost-section .install-kpi-num { color: var(--g-light) !important; }
+    .kira-title em, .kira-body strong, .kira-label, .kira-label-star, .hero-badge-primary .badge-star { color: #fff !important; }
+    .kira-label { border-color: rgba(255,255,255,0.35) !important; }
+    .jw-step-num { color: #fff !important; }
+    .jw-arrow { color: rgba(255,255,255,0.4) !important; }
+    .jw-title-ko em, .jw-body strong, .principle-title em, .patent-title em, .principle-body strong { color: var(--g) !important; }
+    .jw-wordmark { color: #111 !important; }
+    /* 버튼: 어두운 배경 → 흰 버튼, 밝은 배경 → 짙은 녹색 버튼 */
+    .btn-primary { background: #fff !important; color: var(--g-dark) !important; }
+    .btn-primary:hover { background: #e8efe9 !important; }
+    .btn-ghost { border-color: rgba(255,255,255,0.4) !important; color: #fff !important; }
+    .nav-links a.nav-cta { background: #fff !important; color: var(--g-dark) !important; }
+    .consult-submit { background: var(--g) !important; }
+    .consult-submit:hover { background: var(--g-dark) !important; }
+    .floating-cta { background: var(--g) !important; border-color: rgba(255,255,255,0.18) !important; }
+    .floating-cta a { color: #fff !important; }
+    /* 밝은 배경 위 강조 수치·라벨 */
+    .install-kpi.k-teal .install-kpi-num, .principle-kpi-val, .patent-no, .principle-img-tag, .cost-bar-saving,
+    .team-career li::before, .td-hi, .badge-ok { color: var(--g) !important; }
+    .principle-img-tag, .principle-kpi { background: #f5f5f7 !important; border-color: #e5e5ea !important; }
+    .cost-bar-fill.good { background: var(--g) !important; }
+    .cost-bar-fill.bad  { background: #aeaeb2 !important; }
+    .ref-names li:first-child { background: var(--g-dark) !important; border-color: var(--g-dark) !important; color: #fff !important; }
+    .consult-field input:focus, .consult-field textarea:focus { border-color: var(--g) !important; box-shadow: 0 0 0 3px rgba(31,81,57,0.15) !important; }
+    .consult-agree input { accent-color: var(--g); }
+    .bar-fill, .bar-fill.hi { background: var(--g-light) !important; }
+    .bar-fill.bad { background: #8e8e93 !important; }
+    .chart-labels .bad-val, .benefit-visual .chart-row .chart-labels .bad-val { color: #c7c7cc !important; }
+    .benefit-visual, .uv-visual, .jw-steps { background: var(--g-dark) !important; }
+    .savings-headline, .benefit-visual [style*="c-green-3"], .uv-visual [style*="c-green-3"] { color: var(--g-light) !important; }
+    a { color: inherit; }
 
     /* ── 모바일 ── */
     @media (max-width: 768px) {
@@ -2804,65 +2892,65 @@
             <p class="visual-title">결로 발생 이유 : 내/외부 온도차</p>
             <svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" width="100%" style="overflow:visible;">
               <!-- ── 단일 유리 박스 ── -->
-              <rect x="4" y="4" width="148" height="138" rx="8" fill="none" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4,2"/>
-              <text x="76" y="17" font-size="9" fill="#ff6b6b" font-family="sans-serif" font-weight="bold" text-anchor="middle">단일 유리</text>
+              <rect x="4" y="4" width="148" height="138" rx="8" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <text x="76" y="17" font-size="9" fill="#c7c7cc" font-family="sans-serif" font-weight="bold" text-anchor="middle">단일 유리</text>
               <!-- 실내 (따뜻) -->
               <rect x="8" y="22" width="60" height="116" rx="6" fill="rgba(160,70,30,0.45)"/>
               <text x="38" y="62" font-size="20" text-anchor="middle">🔥</text>
               <text x="38" y="78" font-size="8" fill="rgba(255,255,255,0.55)" font-family="sans-serif" text-anchor="middle">실내</text>
               <!-- 27도 차이 뱃지 — 실내 박스 내부, 실내↔22°C 사이 -->
-              <rect x="14" y="92" width="48" height="14" rx="7" fill="#e53935" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+              <rect x="14" y="92" width="48" height="14" rx="7" fill="#8e8e93" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
               <text x="38" y="102" font-size="7.5" fill="white" font-family="sans-serif" font-weight="bold" text-anchor="middle">27도 차이!</text>
-              <text x="38" y="123" font-size="14" fill="#ffaa55" font-family="sans-serif" font-weight="bold" text-anchor="middle">22°C</text>
+              <text x="38" y="123" font-size="14" fill="#c7c7cc" font-family="sans-serif" font-weight="bold" text-anchor="middle">22°C</text>
               <!-- 유리 (단일, 얇게) -->
-              <rect x="70" y="22" width="8" height="116" rx="3" fill="rgba(82,183,136,0.55)" stroke="#52b788" stroke-width="1"/>
+              <rect x="70" y="22" width="8" height="116" rx="3" fill="rgba(82,183,136,0.55)" stroke="#9cc9b0" stroke-width="1"/>
               <!-- 결로 물방울 -->
-              <circle cx="74" cy="52" r="3.5" fill="#90caf9" opacity="0.95"/>
-              <circle cx="74" cy="70" r="3.5" fill="#90caf9" opacity="0.95"/>
-              <circle cx="74" cy="88" r="3.5" fill="#90caf9" opacity="0.95"/>
-              <circle cx="74" cy="106" r="3.5" fill="#90caf9" opacity="0.95"/>
+              <circle cx="74" cy="52" r="3.5" fill="#c7c7cc" opacity="0.95"/>
+              <circle cx="74" cy="70" r="3.5" fill="#c7c7cc" opacity="0.95"/>
+              <circle cx="74" cy="88" r="3.5" fill="#c7c7cc" opacity="0.95"/>
+              <circle cx="74" cy="106" r="3.5" fill="#c7c7cc" opacity="0.95"/>
               <!-- 실외 (차가움) -->
               <rect x="80" y="22" width="68" height="116" rx="6" fill="rgba(20,50,110,0.55)"/>
               <text x="114" y="62" font-size="20" text-anchor="middle">❄️</text>
               <text x="114" y="78" font-size="8" fill="rgba(255,255,255,0.55)" font-family="sans-serif" text-anchor="middle">실외</text>
-              <text x="114" y="123" font-size="14" fill="#90caf9" font-family="sans-serif" font-weight="bold" text-anchor="middle">-5°C</text>
+              <text x="114" y="123" font-size="14" fill="#c7c7cc" font-family="sans-serif" font-weight="bold" text-anchor="middle">-5°C</text>
               <!-- 결로 발생 텍스트 -->
-              <text x="76" y="160" font-size="9.5" fill="#ff6b6b" font-family="sans-serif" font-weight="bold" text-anchor="middle">결로 발생</text>
+              <text x="76" y="160" font-size="9.5" fill="#c7c7cc" font-family="sans-serif" font-weight="bold" text-anchor="middle">결로 발생</text>
 
               <!-- ── 화살표 ── -->
-              <text x="166" y="85" font-size="22" fill="#52b788" text-anchor="middle">→</text>
+              <text x="166" y="85" font-size="22" fill="#9cc9b0" text-anchor="middle">→</text>
 
               <!-- ── 하이퍼글라스 박스 ── -->
-              <rect x="180" y="4" width="156" height="138" rx="8" fill="rgba(82,183,136,0.07)" stroke="#52b788" stroke-width="1.5"/>
-              <text x="258" y="17" font-size="9" fill="#52b788" font-family="sans-serif" font-weight="bold" text-anchor="middle">하이퍼글라스 (공기층 2개)</text>
+              <rect x="180" y="4" width="156" height="138" rx="8" fill="rgba(82,183,136,0.07)" stroke="#9cc9b0" stroke-width="1.5"/>
+              <text x="258" y="17" font-size="9" fill="#9cc9b0" font-family="sans-serif" font-weight="bold" text-anchor="middle">하이퍼글라스 (공기층 2개)</text>
               <!-- 실내 -->
               <rect x="184" y="22" width="36" height="116" rx="6" fill="rgba(160,70,30,0.45)"/>
               <text x="202" y="62" font-size="16" text-anchor="middle">🔥</text>
               <text x="202" y="76" font-size="7" fill="rgba(255,255,255,0.55)" font-family="sans-serif" text-anchor="middle">실내</text>
-              <text x="202" y="114" font-size="12" fill="#ffaa55" font-family="sans-serif" font-weight="bold" text-anchor="middle">22°C</text>
+              <text x="202" y="114" font-size="12" fill="#c7c7cc" font-family="sans-serif" font-weight="bold" text-anchor="middle">22°C</text>
               <!-- 유리1 -->
-              <rect x="222" y="22" width="7" height="116" rx="3" fill="rgba(82,183,136,0.5)" stroke="#52b788" stroke-width="0.8"/>
+              <rect x="222" y="22" width="7" height="116" rx="3" fill="rgba(82,183,136,0.5)" stroke="#9cc9b0" stroke-width="0.8"/>
               <!-- 공기층1 -->
-              <rect x="231" y="22" width="22" height="116" rx="4" fill="rgba(52,183,136,0.15)" stroke="#52b788" stroke-width="0.6"/>
-              <text x="242" y="62" font-size="7" fill="#52b788" font-family="sans-serif" font-weight="bold" text-anchor="middle">공기층</text>
-              <text x="242" y="76" font-size="10" fill="#b7e4c7" font-family="sans-serif" font-weight="bold" text-anchor="middle">13°C</text>
+              <rect x="231" y="22" width="22" height="116" rx="4" fill="rgba(52,183,136,0.15)" stroke="#9cc9b0" stroke-width="0.6"/>
+              <text x="242" y="62" font-size="7" fill="#9cc9b0" font-family="sans-serif" font-weight="bold" text-anchor="middle">공기층</text>
+              <text x="242" y="76" font-size="10" fill="#ffffff" font-family="sans-serif" font-weight="bold" text-anchor="middle">13°C</text>
               <text x="242" y="88" font-size="6.5" fill="rgba(255,255,255,0.4)" font-family="sans-serif" text-anchor="middle">9도차</text>
               <!-- 유리2 -->
-              <rect x="255" y="22" width="7" height="116" rx="3" fill="rgba(82,183,136,0.5)" stroke="#52b788" stroke-width="0.8"/>
+              <rect x="255" y="22" width="7" height="116" rx="3" fill="rgba(82,183,136,0.5)" stroke="#9cc9b0" stroke-width="0.8"/>
               <!-- 공기층2 -->
-              <rect x="264" y="22" width="22" height="116" rx="4" fill="rgba(52,183,136,0.08)" stroke="#52b788" stroke-width="0.6"/>
-              <text x="275" y="62" font-size="7" fill="#52b788" font-family="sans-serif" font-weight="bold" text-anchor="middle">공기층</text>
-              <text x="275" y="76" font-size="10" fill="#b7e4c7" font-family="sans-serif" font-weight="bold" text-anchor="middle">4°C</text>
+              <rect x="264" y="22" width="22" height="116" rx="4" fill="rgba(52,183,136,0.08)" stroke="#9cc9b0" stroke-width="0.6"/>
+              <text x="275" y="62" font-size="7" fill="#9cc9b0" font-family="sans-serif" font-weight="bold" text-anchor="middle">공기층</text>
+              <text x="275" y="76" font-size="10" fill="#ffffff" font-family="sans-serif" font-weight="bold" text-anchor="middle">4°C</text>
               <text x="275" y="88" font-size="6.5" fill="rgba(255,255,255,0.4)" font-family="sans-serif" text-anchor="middle">9도차</text>
               <!-- 유리3 -->
-              <rect x="288" y="22" width="7" height="116" rx="3" fill="rgba(82,183,136,0.4)" stroke="#52b788" stroke-width="0.8"/>
+              <rect x="288" y="22" width="7" height="116" rx="3" fill="rgba(82,183,136,0.4)" stroke="#9cc9b0" stroke-width="0.8"/>
               <!-- 실외 -->
               <rect x="297" y="22" width="36" height="116" rx="6" fill="rgba(20,50,110,0.55)"/>
               <text x="315" y="62" font-size="16" text-anchor="middle">❄️</text>
               <text x="315" y="76" font-size="7" fill="rgba(255,255,255,0.55)" font-family="sans-serif" text-anchor="middle">실외</text>
-              <text x="315" y="114" font-size="12" fill="#90caf9" font-family="sans-serif" font-weight="bold" text-anchor="middle">-5°C</text>
+              <text x="315" y="114" font-size="12" fill="#c7c7cc" font-family="sans-serif" font-weight="bold" text-anchor="middle">-5°C</text>
               <!-- 해결 텍스트 — 좌측 '결로 발생' 과 같은 높이(y=160) -->
-              <text x="258" y="160" font-size="9.5" fill="#52b788" font-family="sans-serif" font-weight="bold" text-anchor="middle">✓ 단계별 완화 — 결로 차단</text>
+              <text x="258" y="160" font-size="9.5" fill="#9cc9b0" font-family="sans-serif" font-weight="bold" text-anchor="middle">✓ 단계별 완화 — 결로 차단</text>
             </svg>
           </div>
           <div class="prob-box">
@@ -2891,52 +2979,52 @@
             <p style="font-size:var(--fs-xs);color:rgba(255,255,255,0.45);text-align:center;margin-bottom:var(--sp-3);">자외선 차단 투명 필름 삽입 원리</p>
             <svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg" width="100%">
               <!-- 태양 -->
-              <circle cx="28" cy="88" r="18" fill="#c9a84c" opacity="0.9"/>
-              <circle cx="28" cy="88" r="12" fill="#f4d03f"/>
+              <circle cx="28" cy="88" r="18" fill="#9cc9b0" opacity="0.9"/>
+              <circle cx="28" cy="88" r="12" fill="#ffffff"/>
               <!-- 태양 광선 -->
-              <line x1="10" y1="88" x2="4"  y2="88" stroke="#f4d03f" stroke-width="2" stroke-linecap="round"/>
-              <line x1="46" y1="88" x2="52" y2="88" stroke="#f4d03f" stroke-width="2" stroke-linecap="round"/>
-              <line x1="28" y1="70" x2="28" y2="64" stroke="#f4d03f" stroke-width="2" stroke-linecap="round"/>
-              <line x1="28" y1="106" x2="28" y2="112" stroke="#f4d03f" stroke-width="2" stroke-linecap="round"/>
-              <line x1="15" y1="75" x2="11" y2="71" stroke="#f4d03f" stroke-width="2" stroke-linecap="round"/>
-              <line x1="41" y1="101" x2="45" y2="105" stroke="#f4d03f" stroke-width="2" stroke-linecap="round"/>
+              <line x1="10" y1="88" x2="4"  y2="88" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="46" y1="88" x2="52" y2="88" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="28" y1="70" x2="28" y2="64" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="28" y1="106" x2="28" y2="112" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="15" y1="75" x2="11" y2="71" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="41" y1="101" x2="45" y2="105" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
 
               <!-- 컬럼 라벨 -->
               <text x="104" y="14" font-size="8.5" fill="rgba(255,255,255,0.55)" font-family="sans-serif" text-anchor="middle">유리</text>
-              <text x="160" y="14" font-size="8.5" fill="#52b788" font-family="sans-serif" font-weight="bold" text-anchor="middle">자외선 차단 필름</text>
+              <text x="160" y="14" font-size="8.5" fill="#9cc9b0" font-family="sans-serif" font-weight="bold" text-anchor="middle">자외선 차단 필름</text>
               <text x="218" y="14" font-size="8.5" fill="rgba(255,255,255,0.55)" font-family="sans-serif" text-anchor="middle">유리</text>
 
               <!-- 유리1 (두께 16px, x=92) -->
               <rect x="92" y="20" width="16" height="138" rx="3" fill="rgba(82,183,136,0.28)" stroke="rgba(82,183,136,0.5)" stroke-width="1"/>
               <!-- UV차단 필름 — 얇게 4px (기존 22px → 약 1/6), x=157 -->
-              <rect x="157" y="20" width="4" height="138" rx="2" fill="#52b788"/>
+              <rect x="157" y="20" width="4" height="138" rx="2" fill="#9cc9b0"/>
               <!-- 유리2 (두께 16px, x=210) -->
               <rect x="210" y="20" width="16" height="138" rx="3" fill="rgba(82,183,136,0.28)" stroke="rgba(82,183,136,0.5)" stroke-width="1"/>
 
               <!-- 자외선 라벨 -->
-              <text x="72" y="53" font-size="8" fill="#c084fc" font-family="sans-serif" text-anchor="middle">자외선</text>
+              <text x="72" y="53" font-size="8" fill="#c7c7cc" font-family="sans-serif" text-anchor="middle">자외선</text>
 
               <!-- 자외선 점선 → 필름(x=157)까지, 필름 위에서 X -->
-              <line x1="52" y1="58" x2="157" y2="58" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5,3"/>
-              <text x="165" y="63" font-size="11" fill="#ef4444" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
+              <line x1="52" y1="58" x2="157" y2="58" stroke="#c7c7cc" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="165" y="63" font-size="11" fill="#8e8e93" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
 
-              <line x1="52" y1="76" x2="157" y2="76" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5,3"/>
-              <text x="165" y="81" font-size="11" fill="#ef4444" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
+              <line x1="52" y1="76" x2="157" y2="76" stroke="#c7c7cc" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="165" y="81" font-size="11" fill="#8e8e93" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
 
-              <line x1="52" y1="94" x2="157" y2="94" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5,3"/>
-              <text x="165" y="99" font-size="11" fill="#ef4444" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
+              <line x1="52" y1="94" x2="157" y2="94" stroke="#c7c7cc" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="165" y="99" font-size="11" fill="#8e8e93" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
 
-              <line x1="52" y1="112" x2="157" y2="112" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5,3"/>
-              <text x="165" y="117" font-size="11" fill="#ef4444" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
+              <line x1="52" y1="112" x2="157" y2="112" stroke="#c7c7cc" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="165" y="117" font-size="11" fill="#8e8e93" font-family="sans-serif" font-weight="bold" text-anchor="middle">✕</text>
 
               <!-- 가시광선 통과 화살표 -->
-              <line x1="52" y1="148" x2="280" y2="148" stroke="#f4d03f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowY)"/>
+              <line x1="52" y1="148" x2="280" y2="148" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowY)"/>
               <defs>
                 <marker id="arrowY" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto">
-                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#f4d03f"/>
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#ffffff"/>
                 </marker>
               </defs>
-              <text x="178" y="163" font-size="8.5" fill="#f4d03f" font-family="sans-serif" text-anchor="middle">가시광선 통과 ✓</text>
+              <text x="178" y="163" font-size="8.5" fill="#ffffff" font-family="sans-serif" text-anchor="middle">가시광선 통과 ✓</text>
             </svg>
             <!-- 결과 뱃지 -->
             <div style="background:rgba(82,183,136,0.12);border:1px solid rgba(82,183,136,0.3);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);margin-top:var(--sp-3);text-align:center;">
