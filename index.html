@@ -245,7 +245,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet" />
   <style>
     /* ═══════════════════════════════════════════
        DESIGN SYSTEM — TOKENS
@@ -2035,6 +2036,290 @@
       .lightbox { padding: var(--sp-3); }
       .lightbox-content { padding: var(--sp-5); }
     }
+  
+    /* ═══════════════════════════════════════════════════════════
+       APPLE-STYLE REFINEMENT LAYER
+       - 시스템/Pretendard 고딕, 큰 제목·넉넉한 여백, 중립 회색 배경
+       - 장식(글로우·펄스·그라데이션) 최소화, 카드 18px 라운드
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --font-apple: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      --font-body: var(--font-apple);
+
+      --c-bg-alt:   #f5f5f7;
+      --c-text-1:   #1d1d1f;
+      --c-text-2:   #1d1d1f;
+      --c-text-3:   #6e6e73;
+      --c-border:   #e5e5ea;
+      --c-border-2: #d2d2d7;
+      --c-green-5:  #eef6f1;
+
+      --fs-xs:   0.8125rem;  /* 13 */
+      --fs-sm:   0.9375rem;  /* 15 */
+      --fs-base: 1.0625rem;  /* 17 */
+      --fs-md:   1.1875rem;  /* 19 */
+      --fs-lg:   1.5rem;     /* 24 */
+      --fs-xl:   2rem;       /* 32 */
+      --fs-2xl:  clamp(2.1rem, 4.6vw, 3.4rem);
+
+      --lh-tight: 1.12;
+      --lh-snug:  1.3;
+      --lh-base:  1.55;
+      --lh-loose: 1.7;
+
+      --r-md: 18px;
+      --r-lg: 22px;
+      --nav-h: 52px;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body, button, input, textarea, select { font-family: var(--font-apple); }
+    body { color: var(--c-text-1); letter-spacing: -0.01em; text-rendering: optimizeLegibility; }
+
+    /* 세리프 제목 → 고딕 (JW 워드마크만 예외) */
+    h1, h2, h3, h4, h5,
+    .section-title, .kira-title, .jw-title-ko, .cta-section h2, .patent-title, .principle-title,
+    .consult-title, .install-kpi-num, .jw-step-num, .principle-kpi-val, .benefit-num,
+    [style*="Noto Serif"] {
+      font-family: var(--font-apple) !important;
+    }
+    .jw-wordmark { font-family: 'Noto Serif KR', serif !important; }
+
+    /* ── 섹션 공통: 가운데 정렬 헤드라인, 넉넉한 여백 ── */
+    section { padding: 7.5rem 0; }
+    .section-head { text-align: center; margin: 0 auto 4rem; max-width: 760px; }
+    .section-head .section-desc { margin: 0 auto; }
+    .label {
+      font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em;
+      text-transform: none; color: var(--c-green-2);
+    }
+    .bg-dark .label, #gov .label { color: var(--c-green-3); }
+    .section-title {
+      font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.035em;
+      line-height: 1.1; margin: 0.4rem 0 1rem; color: var(--c-text-1);
+    }
+    .section-desc { font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); line-height: 1.5; color: var(--c-text-3); max-width: 680px; letter-spacing: -0.015em; }
+
+    /* ── 내비게이션: 반투명 블러 바 ── */
+    nav {
+      height: var(--nav-h) !important;
+      background: rgba(17, 33, 23, 0.72) !important;
+      backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+      box-shadow: none !important;
+    }
+    .nav-logo { font-family: var(--font-apple) !important; font-size: 1.0625rem !important; font-weight: 700 !important; letter-spacing: -0.02em; color: #fff !important; }
+    .nav-links a { font-size: 0.8125rem !important; font-weight: 500; color: rgba(255,255,255,0.8) !important; letter-spacing: -0.005em; }
+    .nav-links a:hover { color: #fff !important; }
+    .nav-links a.nav-cta { color: #0f2318 !important; background: var(--c-green-3) !important; padding: 0.35rem 0.9rem !important; border-radius: 980px !important; font-weight: 600 !important; }
+
+    /* ── 버튼: 애플식 pill ── */
+    .btn { border-radius: 980px; font-size: var(--fs-base); font-weight: 600; padding: 0.8rem 1.6rem; letter-spacing: -0.01em; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-primary:hover, .btn:hover { transform: none; }
+    .btn-pulse { animation: none !important; box-shadow: none !important; }
+
+    /* ── HERO ── */
+    .hero-bg-img img { opacity: 0.16; filter: blur(2px) saturate(0.6) brightness(0.75); }
+    .hero::after { opacity: 0.35; }
+    .hero-content { max-width: 980px; padding-top: 7rem; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7.2vw, 5.4rem) !important; font-weight: 800 !important;
+      letter-spacing: -0.045em !important; line-height: 1.06 !important;
+      text-shadow: none !important; margin-bottom: 2.5rem !important;
+    }
+    .hero h1 em { font-style: normal; color: var(--c-green-3); }
+    .hero-badge { box-shadow: none !important; text-shadow: none !important; letter-spacing: -0.01em !important; }
+    .hero-badge-primary { font-size: var(--fs-base) !important; }
+    .hero-badge-jw { font-size: var(--fs-base) !important; }
+    .hero-badge-secondary {
+      background: none !important; border: none !important; padding: 0.2rem 0 !important;
+      color: rgba(255,255,255,0.72) !important; font-weight: 500 !important; font-size: var(--fs-base) !important;
+      margin-bottom: 2.25rem !important;
+    }
+    .hero-stats { gap: 0.75rem !important; }
+    .hero-stat {
+      background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(255,255,255,0.12) !important;
+      border-radius: 18px !important; box-shadow: none !important;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-stat::before, .hero-stat::after { display: none !important; }
+    .hero-stat:hover { transform: none !important; }
+    .hero-stat .val { font-size: var(--fs-base) !important; color: rgba(255,255,255,0.86) !important; line-height: 1.6 !important; }
+    .hero-stat .val em { font-family: var(--font-apple) !important; font-weight: 700 !important; font-style: normal; color: #fff !important; letter-spacing: -0.02em; }
+    .hero-btns { margin-top: 2.5rem; }
+
+    /* ── KIRA (대한건축사협회) ── */
+    .kira-section { padding: 7rem 0; background: #0f2318; }
+    .kira-section::before, .kira-section::after { opacity: 0.35; }
+    .kira-title { font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+    .kira-title em { text-shadow: none; }
+    .kira-label { box-shadow: none; }
+    .kira-body { font-size: var(--fs-md); line-height: 1.6; }
+    .kira-meta { border-radius: 18px; backdrop-filter: none; }
+    .kira-meta-label { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
+    .kira-img-wrap { border-radius: 14px; }
+
+    /* ── JW MARRIOTT ── */
+    .jw-section { padding: 7.5rem 0; background: #fff; }
+    .jw-label { background: #f5f5f7; border-color: transparent; color: var(--c-text-3); font-size: var(--fs-sm); font-weight: 600; }
+    .jw-wordmark { filter: none; }
+    .jw-title-ko { font-weight: 700; letter-spacing: -0.035em; }
+    .jw-body { font-size: var(--fs-md); line-height: 1.65; }
+    .jw-tag { background: #f5f5f7; border-color: transparent; font-size: var(--fs-sm); }
+    .jw-steps { border-radius: 22px; box-shadow: none; background: #0f2318; }
+    .jw-step-num { font-weight: 700; letter-spacing: -0.03em; }
+
+    /* ── 카드 공통: 18~22px 라운드, 얇은 테두리, 그림자 최소 ── */
+    .install-compare-card, .benefit-card, .cert-card, .gov-card, .patent-card, .team-card-v2,
+    .step-compare, .principle-block, .patent-block, .cost-section, .spec-wrap, .ba-item, .note-box {
+      border-radius: 22px !important; box-shadow: none !important;
+    }
+    .install-compare-card, .step-compare, .principle-block, .patent-block, .spec-wrap {
+      border: 1px solid var(--c-border) !important;
+    }
+    .cost-section { background: #f5f5f7 !important; border: none !important; }
+    .cert-card:hover, .gov-card:hover, .patent-card:hover, .benefit-card:hover, .principle-img-wrap:hover, .ref-card:hover {
+      transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.08) !important;
+    }
+    .compare-list li { padding-top: 1rem; padding-bottom: 1rem; }
+    .compare-list strong { font-size: var(--fs-base); }
+    .compare-list p { font-size: var(--fs-sm); color: var(--c-text-3); }
+    .ci-icon {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.8rem !important; font-weight: 700; line-height: 1;
+    }
+    .bad-card .ci-icon  { background: #fdecec; color: #d93025; }
+    .good-card .ci-icon { background: #e6f4ec; color: #1e7a4d; }
+    .compare-title { font-weight: 700; letter-spacing: -0.025em; }
+    .install-kpi { border-radius: 22px !important; }
+    .install-kpi-num { font-weight: 800 !important; letter-spacing: -0.04em; }
+    .step-compare-title, .principle-imgs-title, .cost-title { font-weight: 700; letter-spacing: -0.03em; }
+    .cost-result { box-shadow: none !important; }
+    .principle-img-wrap { border-radius: 18px; box-shadow: none !important; }
+    .principle-kpi { border-radius: 18px; }
+    .principle-title { font-weight: 700; letter-spacing: -0.03em; }
+    .principle-body { font-size: var(--fs-base); line-height: 1.75; }
+    .patent-title { font-weight: 700; letter-spacing: -0.03em; }
+
+    /* 혜택 카드 */
+    .benefit-card-head { border-radius: 0; }
+    .benefit-num { font-weight: 800 !important; letter-spacing: -0.04em; }
+    .benefit-tag { letter-spacing: 0.04em; }
+    .box-label { letter-spacing: 0.02em; text-transform: none; }
+    .prob-box, .sol-box { border-radius: 14px; }
+    .prob-box p, .sol-box p { font-size: var(--fs-sm); line-height: 1.65; }
+
+    /* 성능 비교 표 */
+    th { font-weight: 600; letter-spacing: -0.01em; }
+    td { font-size: var(--fs-sm); }
+    .badge { font-weight: 600; letter-spacing: -0.01em; }
+
+    /* 정부 R&D: 다크 섹션은 유지하되 단색으로 */
+    #gov { background: #0f2318 !important; }
+    .gov-card { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.1) !important; }
+
+    /* 팀 */
+    .team-card-v2 { border: 1px solid var(--c-border) !important; overflow: hidden; }
+    .team-card-head-v2 { background: #0f2318 !important; }
+    .team-name-v2 { font-weight: 700; letter-spacing: -0.03em; }
+    .team-career li { font-size: var(--fs-sm); }
+
+    /* 전후 비교 */
+    .case-sub-title { font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03em; border-bottom: none; padding-bottom: 0; }
+    .ba-badge { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(255,255,255,0.85) !important; font-weight: 600; }
+    .ba-badge.before { color: #c62828 !important; }
+    .ba-badge.after  { color: #1e7a4d !important; }
+
+    /* CTA / 푸터 */
+    .cta-section { background: #0f2318 !important; padding: 7.5rem 0 !important; }
+    .cta-section h2 { font-size: clamp(2rem, 4.4vw, 3.2rem) !important; font-weight: 700 !important; letter-spacing: -0.035em; line-height: 1.15 !important; }
+    .cta-section p { font-size: var(--fs-md) !important; line-height: 1.6 !important; }
+    footer { background: #0b1a11 !important; }
+
+    /* 하단 고정 버튼: 반투명 pill, 글로우 없음 */
+    .floating-cta {
+      animation: none !important;
+      background: rgba(17,33,23,0.78) !important;
+      backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(255,255,255,0.14) !important;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.25) !important;
+    }
+    .floating-cta a { color: #fff !important; font-size: var(--fs-base) !important; font-weight: 600 !important; padding: 0.8rem 1.8rem !important; }
+
+
+    /* ── 'AI 느낌' 장식 제거: 단색·정돈된 톤 ── */
+    .hero::before, .hero::after { display: none !important; }
+    .hero { background: #0f2318 !important; }
+    .hero-bg-img::after { background: linear-gradient(180deg, rgba(15,35,24,0.78) 0%, rgba(15,35,24,0.9) 100%) !important; }
+    .hero-badge, .hero-badge-primary, .hero-badge-jw {
+      background: transparent !important; border: 1px solid rgba(255,255,255,0.28) !important;
+      color: #fff !important; font-weight: 600 !important;
+    }
+    .hero-badge-primary .badge-star { color: #d9b65a !important; filter: none !important; }
+    .hero-badge-primary .badge-sub { color: rgba(255,255,255,0.7) !important; }
+    .hero-badge-jw b { color: #fff !important; }
+    .hero-badge-jw:hover { background: rgba(255,255,255,0.08) !important; }
+    .hero h1 em { color: #7fd1a8 !important; }
+
+    /* 영문 대문자 라벨·워터마크 숫자 숨김 */
+    .label, .patent-label, .principle-label, .benefit-tag, .install-kpi-ghost, .benefit-num { display: none !important; }
+    .section-title { margin-top: 0; }
+
+    /* KIRA: 금색 라인·글로우 제거 */
+    .kira-section::before, .kira-section::after { display: none !important; }
+    .kira-label { background: transparent !important; border: 1px solid rgba(217,182,90,0.6) !important; color: #e3c878 !important; }
+    .kira-label-star { filter: none !important; }
+    .kira-title em { color: #e3c878 !important; text-shadow: none !important; }
+    .kira-img-wrap { box-shadow: 0 10px 30px rgba(0,0,0,0.35) !important; }
+    .kira-img-wrap:hover { box-shadow: 0 14px 36px rgba(0,0,0,0.4) !important; }
+
+    /* JW 워드마크: 그라데이션 글자 → 단색 */
+    .jw-wordmark { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #a8862f !important; filter: none !important; }
+
+    /* 그라데이션 카드 → 단색 */
+    .install-kpi.k-green { background: #0f2318 !important; }
+    .install-kpi.k-teal  { background: #f5f5f7 !important; }
+    .install-kpi.k-teal .install-kpi-num { color: var(--c-green-2) !important; }
+    .install-kpi.k-teal .install-kpi-title { color: var(--c-text-1) !important; }
+    .install-kpi.k-teal .install-kpi-sub, .install-kpi.k-teal .install-kpi-note { color: var(--c-text-3) !important; border-color: var(--c-border) !important; }
+    .benefit-card-head { background: #fff !important; border-bottom: 1px solid var(--c-border); }
+    .benefit-card-head .benefit-title { color: var(--c-text-1) !important; }
+    .benefit-card { border: 1px solid var(--c-border) !important; background: #fff !important; }
+    .prob-box, .sol-box { border-left: none !important; }
+    .prob-box { background: #fbf3f2 !important; }
+    .sol-box  { background: #f0f6f2 !important; }
+    .cost-result { background: #0f2318 !important; }
+    .team-badge { background: #f5f5f7 !important; border-color: transparent !important; color: var(--c-text-1) !important; }
+
+
+    /* 서체 통일 (JW 워드마크만 세리프) */
+    body *:not(.jw-wordmark) { font-family: var(--font-apple) !important; }
+    .hero-badge.hero-badge-secondary { border: none !important; padding: 0.2rem 0 !important; }
+
+
+    /* 한국어 가독성: 단어 단위 줄바꿈 */
+    body { word-break: keep-all; overflow-wrap: break-word; }
+    .spec-hint { display: none; }
+
+    /* ── 모바일 ── */
+    @media (max-width: 768px) {
+      section, .jw-section, .kira-section { padding: 4.5rem 0 !important; }
+      .cta-section { padding: 4.5rem 0 !important; }
+      .section-head { margin-bottom: 2.75rem; }
+      .container { padding: 0 1.25rem !important; }
+      .hero-content { padding: 5.5rem 1.25rem 2rem !important; }
+      .hero h1 { margin-bottom: 1.75rem !important; }
+      .hero-badge-primary, .hero-badge-jw, .hero-badge-secondary { font-size: var(--fs-sm) !important; }
+      .label { font-size: var(--fs-base); }
+      .cost-result { white-space: normal !important; display: block !important; border-radius: 16px !important; text-align: center; line-height: 1.6; padding: 0.9rem 1.1rem !important; }
+      .cert-grid, .gov-grid, .gov-grid-4 { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
+      .cert-info, .gov-info { padding: 0.75rem 0.85rem !important; }
+      .cert-info h4, .gov-info h4 { font-size: var(--fs-sm) !important; line-height: 1.4; }
+      .cert-info p, .gov-info .org { font-size: 0.75rem !important; }
+      .spec-hint { display: block; font-size: var(--fs-xs); color: var(--c-text-3); text-align: right; margin-bottom: 0.5rem; }
+      table { min-width: 620px; }
+    }
   </style>
 </head>
 <body>
@@ -2068,26 +2353,23 @@
       <span class="badge-star">★</span>
       대한건축사협회 추천 자재 <span class="badge-sub">(창호 부분 유일)</span>
     </div>
-    <a href="#jw-marriott" class="hero-badge hero-badge-jw">🏨 <b>JW 메리어트 서울</b> 객실 시공</a>
+    <a href="#jw-marriott" class="hero-badge hero-badge-jw"><b>JW 메리어트 서울</b> 객실 시공</a>
     <div class="hero-badge hero-badge-secondary">국토부 · LH · 중진공 · 서울연구원이 인정한 기술력</div>
     <h1>제로에너지건축물용<br><em>1등급 창호</em><br>하이퍼글라스</h1>
     <div class="hero-stats">
       <div class="hero-stat">
-        <span class="stat-icon">🏗️</span>
         <span class="val">시공비 <em>20%</em> 절감<br>시공기간 <em>30%</em> 단축</span>
       </div>
       <div class="hero-stat">
-        <span class="stat-icon">🌡️</span>
         <span class="val">난방비 <em>30%</em> 절감<br>냉방비 <em>15%</em> 절감</span>
       </div>
       <div class="hero-stat">
-        <span class="stat-icon">💧 ☀️</span>
         <span class="val">결로 <em>최소화</em><br>자외선 <em>99.99%</em> 차단</span>
       </div>
     </div>
     <div class="hero-btns">
       <a href="https://tally.so/r/MelK7E" data-consult class="btn btn-primary btn-pulse" target="_blank" rel="noopener">상담 신청 →</a>
-      <a href="docs/회사 소개서_하이퍼지엔더블유.pdf" class="btn btn-ghost" target="_blank" rel="noopener">📄 회사소개서 다운로드</a>
+      <a href="docs/회사 소개서_하이퍼지엔더블유.pdf" class="btn btn-ghost" target="_blank" rel="noopener">회사소개서 다운로드</a>
     </div>
   </div>
 </section>
@@ -2140,7 +2422,7 @@
   <div class="container">
     <div class="jw-grid">
       <div class="jw-hero">
-        <p class="jw-label">🏨 5성급 호텔 시공 사례</p>
+        <p class="jw-label">5성급 호텔 시공 사례</p>
         <h2 class="jw-title">
           <span class="jw-wordmark">JW MARRIOTT</span>
           <span class="jw-title-ko"><em>JW 메리어트 서울</em> 객실 시공</span>
@@ -2203,23 +2485,23 @@
         </div>
         <ul class="compare-list">
           <li class="bad-item">
-            <span class="ci-icon">🏗️</span>
+            <span class="ci-icon">✕</span>
             <div><strong>외부 시공 — 크레인·곤돌라 필수</strong><p>고가 장비 임차 비용 발생, 날씨 영향 받음</p></div>
           </li>
           <li class="bad-item">
-            <span class="ci-icon">🏚️</span>
+            <span class="ci-icon">✕</span>
             <div><strong>창틀 새로 설치 필요</strong><p>기존 창틀 교체 불가 → 공사비 2~3배 증가</p></div>
           </li>
           <li class="bad-item">
-            <span class="ci-icon">⚠️</span>
+            <span class="ci-icon">✕</span>
             <div><strong>180 kg — 매우 무거워 사고 위험 높음</strong><p>유리 1장(2×2m) = 180 kg · 낙하·압착 위험</p></div>
           </li>
           <li class="bad-item">
-            <span class="ci-icon">👷</span>
+            <span class="ci-icon">✕</span>
             <div><strong>작업자 3명 필요</strong><p>4㎡ 기준 180kg로 무거워 3명 이상 필요</p></div>
           </li>
           <li class="bad-item">
-            <span class="ci-icon">🔧</span>
+            <span class="ci-icon">✕</span>
             <div><strong>외부 실리콘 마감</strong><p>10년 주기 보수 필요, 추가 비용 발생</p></div>
           </li>
         </ul>
@@ -2242,23 +2524,23 @@
         </div>
         <ul class="compare-list">
           <li class="good-item">
-            <span class="ci-icon">🏠</span>
+            <span class="ci-icon">✓</span>
             <div><strong>실내 시공 — 장비 없이 작업</strong><p>별도 장비 불필요, 날씨 영향 없음</p></div>
           </li>
           <li class="good-item">
-            <span class="ci-icon">♻️</span>
+            <span class="ci-icon">✓</span>
             <div><strong>기존 창틀 그대로 재사용</strong><p>창틀 교체 불필요 → 공사비 대폭 절감</p></div>
           </li>
           <li class="good-item">
-            <span class="ci-icon">✅</span>
+            <span class="ci-icon">✓</span>
             <div><strong>120 kg — 가벼워 안전함</strong><p>유리 1장(2×2m) = 120 kg (33% ↓) · 사고 위험 없음</p></div>
           </li>
           <li class="good-item">
-            <span class="ci-icon">👥</span>
+            <span class="ci-icon">✓</span>
             <div><strong>작업자 2명으로 충분</strong><p>4㎡ 기준 120kg로 가벼워 2명이면 충분</p></div>
           </li>
           <li class="good-item">
-            <span class="ci-icon">🔒</span>
+            <span class="ci-icon">✓</span>
             <div><strong>가스켓 압착 마감</strong><p>이후 보수작업 불필요</p></div>
           </li>
         </ul>
@@ -2290,7 +2572,7 @@
 
     <!-- 비용 바 차트 -->
     <div class="cost-section">
-      <div class="cost-title">💰 얼마나 저렴한가요?</div>
+      <div class="cost-title">얼마나 저렴한가요?</div>
       <div class="cost-sub">유리면적 <strong style="color:var(--c-green-2)">1,000㎡</strong> 규모 건물 기준 비용 비교 <span style="font-size:var(--fs-xs);color:var(--c-text-3);margin-left:4px;">(삼중유리 커튼월 대비)</span></div>
 
       <!-- 절감액 임팩트 강조 -->
@@ -2320,7 +2602,7 @@
           </div>
         </div>
       </div>
-      <div class="cost-result">✅ 동일 성능, 약 <em>20% 시공비 절감</em> — 직접 공사비 12.4% + 간접 공사비(장비비 등) 추가 절감</div>
+      <div class="cost-result">동일 성능, 약 <em>20% 시공비 절감</em> — 직접 공사비 12.4% + 간접 공사비(장비비 등) 추가 절감</div>
     </div>
 
     <!-- 설치 단계 비교 -->
@@ -2685,6 +2967,7 @@
       <h2 class="section-title">유리 종류별 성능 비교</h2>
       <p class="section-desc">공인 시험성적서 기준 — 더 알고 싶은 분들을 위한 데이터</p>
     </div>
+    <p class="spec-hint">표를 옆으로 밀어서 보세요 →</p>
     <div class="spec-wrap">
       <table>
         <thead>
@@ -2698,7 +2981,7 @@
         <tbody>
           <tr>
             <td>열관류율<br><small style="color:var(--c-text-3)">낮을수록 우수</small></td>
-            <td>1.4~1.8 W/㎡·K<br><span class="badge badge-no">❌ ZEB 미달</span></td>
+            <td>1.4~1.8 W/㎡·K<br><span class="badge badge-no">✕ ZEB 미달</span></td>
             <td>0.8~1.2 W/㎡·K</td>
             <td class="td-hi">0.875 W/㎡·K<br><span class="badge badge-ok">✓ ZEB 1등급</span></td>
           </tr>
@@ -2740,7 +3023,7 @@
           </tr>
           <tr>
             <td>ZEB 1등급 인증</td>
-            <td><span class="badge badge-no">❌ 불가</span></td>
+            <td><span class="badge badge-no">✕ 불가</span></td>
             <td>조건부 가능</td>
             <td class="td-hi"><span class="badge badge-ok">✓ 기준 충족</span></td>
           </tr>
@@ -2748,7 +3031,7 @@
       </table>
     </div>
     <div class="note-box warn" style="margin-top:var(--sp-5);">
-      <h4>⚠️ 삼중유리 시공 주의사항</h4>
+      <h4>삼중유리 시공 주의사항</h4>
       <p>4㎡ 기준 약 180kg 고중량으로 기존 창틀·힌지가 변형되는 사례가 보고됩니다. 낙하·압착 사고 위험이 높고, 창틀 전면 교체 시 공사비가 2~3배 증가합니다.</p>
     </div>
     <div class="note-box good">
@@ -2913,7 +3196,7 @@
           <li>국토부 장관 표창</li>
         </ul>
         <div class="team-badge-row">
-          <span class="team-badge">🏛 국토부 녹색건축위원회 위원 역임</span>
+          <span class="team-badge">국토부 녹색건축위원회 위원 역임</span>
         </div>
       </div>
 
@@ -2938,7 +3221,7 @@
           <li>건축 관련 장관표창 8건 · 우수논문상 2건</li>
         </ul>
         <div class="team-badge-row">
-          <span class="team-badge">🌿 국가녹색건축센터장 역임</span>
+          <span class="team-badge">국가녹색건축센터장 역임</span>
         </div>
       </div>
 
@@ -2957,7 +3240,7 @@
          style="display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,0.55);font-size:var(--fs-sm);font-weight:500;text-decoration:none;padding:0.5rem 1.2rem;border:1px solid rgba(255,255,255,0.2);border-radius:100px;transition:all 0.2s;"
          onmouseover="this.style.color='rgba(255,255,255,0.9)';this.style.borderColor='rgba(255,255,255,0.45)'"
          onmouseout="this.style.color='rgba(255,255,255,0.55)';this.style.borderColor='rgba(255,255,255,0.2)'">
-        📄 회사소개서 다운로드
+        회사소개서 다운로드
       </a>
     </div>
   </div>
@@ -2978,7 +3261,7 @@
 <!-- ── FLOATING CTA (항상 하단 고정) ── -->
 <div class="floating-cta is-hidden" id="floatingCta">
   <a href="https://tally.so/r/MelK7E" data-consult target="_blank" rel="noopener">
-    🌿 상담 신청 →
+    상담 신청
   </a>
 </div>
 
